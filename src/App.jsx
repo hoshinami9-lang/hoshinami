@@ -5,7 +5,7 @@ import {
   Play, LogIn, LogOut, User, Flame
 } from 'lucide-react';
 import { supabase } from './supabase';
-import Admin from './Admin';
+import Admin from '../Admin';
 
 const API = 'https://graphql.anilist.co';
 
