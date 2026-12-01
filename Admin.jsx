@@ -1,7 +1,7 @@
 
 
 import React, { useEffect, useState } from 'react';
-import { supabase } from './supabase';
+import { supabase } from './src/supabase';
 import {
   LayoutDashboard,
   MessageSquare,
