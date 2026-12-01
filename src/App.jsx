@@ -5,6 +5,7 @@ import {
   Play, LogIn, LogOut, User, Flame
 } from 'lucide-react';
 import { supabase } from './supabase';
+import Admin from './Admin';
 
 const API = 'https://graphql.anilist.co';
 
@@ -447,6 +448,9 @@ async function deleteReview(reviewId) {
 }  
   const displayed = query.trim() ? results : anime;
   const isSaved = a => watchlist.some(w => w.anime_id === a.id);
+  if (window.location.pathname === '/admin') {
+  return <Admin />;
+}
 
   return (
     <div className="app-shell">
