@@ -457,30 +457,78 @@ async function deleteReview(reviewId) {
       <div className="ambient ambient-one"></div>
       <div className="ambient ambient-two"></div>
 
-      <header className="topbar">
-        <a className="brand" href="#" onClick={() => {
-          setQuery('');
-          setResults([]);
-        }}>
-          <span className="brand-mark">星</span>
-          <span>HOSHI<span className="brand-light">NAMI</span></span>
-        </a>
+       
+<header className="topbar">
+  <a className="brand" href="#" onClick={() => {
+    setQuery('');
+    setResults([]);
+  }}>
+    <span className="brand-mark">星</span>
+    <span>HOSHI<span className="brand-light">NAMI</span></span>
+  </a>
 
-        <nav>
-          <a href="#discover"><Compass size={16}/> Discover</a>
-          <a href="#trending"><Flame size={16}/> Trending</a>
-          <a href="#watchlist"><Bookmark size={16}/> My list</a>
-        </nav>
+  <nav>
+    <a href="#discover"><Compass size={16}/> Discover</a>
+    <a href="#trending"><Flame size={16}/> Trending</a>
+    <a href="#watchlist"><Bookmark size={16}/> My list</a>
+  </nav>
 
-        <div className="header-actions">
-          <button className="profile-btn" onClick={() => setAuthOpen(true)}>
-            {user
-              ? <><User size={16}/><span>Account</span></>
-              : <><LogIn size={16}/><span>Sign in</span></>
-            }
-          </button>
-        </div>
-      </header>
+  <div className="header-actions">
+    <button className="profile-btn" onClick={() => setAuthOpen(true)}>
+      {user
+        ? <><User size={16}/><span>Account</span></>
+        : <><LogIn size={16}/><span>Sign in</span></>
+      }
+    </button>
+
+    <details style={{ position: 'relative' }}>
+      <summary className="profile-btn" style={{
+        cursor: 'pointer',
+        listStyle: 'none'
+      }}>
+        ☰ Menu
+      </summary>
+
+      <div style={{
+        position: 'absolute',
+        right: 0,
+        top: '45px',
+        width: '220px',
+        padding: '12px',
+        borderRadius: '12px',
+        background: '#171329',
+        border: '1px solid #514663',
+        zIndex: 1000,
+        display: 'grid',
+        gap: '12px'
+      }}>
+        <a href="#discover">Discover</a>
+        <a href="#trending">Trending</a>
+        <a href="#watchlist">My Watchlist</a>
+        <a href="#categories">Categories</a>
+        <a href="#anime">Anime</a>
+        <a href="#movies">Movies</a>
+        <a href="#reviews">Reviews</a>
+
+        {isAdmin && (
+          <>
+            <hr style={{ width: '100%', opacity: 0.3 }} />
+            <strong style={{ color: '#b69aff' }}>
+              ADMIN PANEL
+            </strong>
+            <a href="/admin">Admin Dashboard</a>
+            <a href="/admin">Manage Categories</a>
+            <a href="/admin">Manage Anime</a>
+            <a href="/admin">Manage Movies</a>
+            <a href="/admin">Review Management</a>
+            <a href="/admin">User Management</a>
+            <a href="/admin">Settings</a>
+          </>
+        )}
+      </div>
+    </details>
+  </div>
+</header>
 
       <main>
         <section className="hero">
