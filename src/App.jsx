@@ -89,6 +89,7 @@ function App() {
   const [selected, setSelected] = useState(null);
 
   const [user, setUser] = useState(null);
+  const [isAdmin, setIsAdmin] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -135,6 +136,34 @@ function App() {
 
     return () => subscription.unsubscribe();
   }, []);
+  
+useEffect(() => {
+  let active = true;
+
+  async function checkAdmin() {
+    if (!supabase || !user) {
+      setIsAdmin(false);
+      return;
+    }
+
+    const { data, error } = await supabase
+      .from('admin_roles')
+      .select('role')
+      .eq('user_id', user.id)
+      .maybeSingle();
+
+    if (active) {
+      setIsAdmin(!error && data?.role === 'admin');
+    }
+  }
+
+  checkAdmin();
+
+  return () => {
+    active = false;
+  };
+}, [user]);
+
 
   useEffect(() => {
   if (!supabase) return;
